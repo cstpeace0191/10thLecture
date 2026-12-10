@@ -1,0 +1,78 @@
+< 사전 작업 >
+1. 자신의 GitHub 계정 생성 ( cstpeace0191)
+2. 자신의 GCP 프로젝트 생성 (예; 프로젝트 명 'ssu-agent-vertex', 프로젝트 ID 'ssu-agent-vertex-12345' )
+3. 자신의 GCP GKE 클러스터 생성 
+  3-1. worker node 2개
+  3-2. GKE 클러스터 이름; 자신의 영문이름-k8s-cluster (예 ; suntaechung-k8s-cluster )
+4. 자신의 GCP Artifact Registry 생성 ; 
+  4-1. GCP  Artifact Registry 이름 ; 자신의 영문이름-repo (예; suntaechung-repo )
+  4-2.  region ; asia-northeast3
+5. Final-Exercise Local Directory 구축
+ 5-1. Final-Exercise 자료 다운로드 ; $git clone https://github.com/cstpeace0191/final-exercise "Your Chosen Directory" )
+ 5-2.  $ cd <Your Chosen Directory>
+ 5-3.  $ export MY_GIT_ID=<YOUR GitHUb ID>
+        $ export MY_WORK=<Your Work Directiory>
+        $ git clone https://github.com/cstpeace0191/getting-started-todo-app-gemini-agent.git  "$MY_WORK" 
+        $ git clone https://github.com/cstpeace0191/todo-app-claude-agent-config_helm.git  
+
+ 5-4.  $ cd $MY_WORK
+        $ gh repo create "$MY_GIT_ID/$MY_WORK" --public --source=. --remote=origin --push
+        $ gh repo set-default origin
+
+6. 기말 숙제 해당 응용은 'getting-started-todo-app-gemini-agent' 입니다.  해당 코드 및 관련 자료는 
+   'https://github.com/cstpeace0191/getting-started-todo-app-gemini-agent.git' 를 클론(clone)하여 사용합니다. 
+ 6-1.  기말 숙제 해당 응용, 'getting-started-todo-app-gemini-agent' 는 기존 'getting-started-todo-app' 의  backend 
+   를 'uvicorn+fastapi+google ADK 기반 agent' 로 업데이트된 것으로  지원된 AI agent 기능은 다음과 같습니다.
+   - 입력된 문장을 '개인', '업무' , '학업' 등의 카테고리로 구분해서 검색시에 카테고리별 검색, 날자별 검색을 지원하며, 오늘 일정, 주간 일정 등에 대해 AI 브리핑이 지원됩니다.
+ 6-2.  agent 기능 활성화를 위해,  아래 작업을 따르면 됩니다.  agent 기능이 비활성화되어 동작하지 않으면, 기존 일반 앱으로 동작합니다.  
+  - Docker Compose 수행시에는 루트 폴더의 '.env.example' 을 '.env' 로 복사한 후에, Gemini 또는 Claude 를 선택하고 API_KEY 를 기입하면 됩니다.
+  - Kubernetes Cluster 에서는 Secrete 리소스를 설정해야 합니다. 이에 대한 자세한 내용은 'Agent_활성화_동작구조.pdf' 를 참조하시길 바랍니다.
+  
+
+<과제 >
+ 다음 과제의 해답을  자신의 폴더내 과제별 서브폴더의 'answers.md' 에 작성하고, 또 과제 파일은 해당 과제별 폴더에 파일로 제출하시오. 
+  MY_NAME =<자신의영문명> (예시 ; 'suntaechung')
+  MY_GIT_ID=<자신의 GitHub 계정> (예시 ; 'cstpeace0191')
+  MY_GCP_PROJECT_ID=<자신의 GCP 프로젝트 ID> (예시; 'ssu-agent-vertex-12345')
+  MY_GCP_REP=<자신의 GCP Artifact Registry 이름>(예시; 'suntaechung-repo' )
+  
+1(20). 
+ 1) (14)
+    Container 이미지, 'todo-gemini-agent-workflow:prod' 를 생성하여
+    자신의  GitHub 계정 및 에 자신의 GCP Artifact Registry 에 같은 이름(및 태그)으로 push 하고,  자신의 GitHub  package 및
+    GCP Artifact Registry 를 public 하게 하여, 
+   "ghcr.io/$MY_GIT_ID/todo-gemini-agent-workflow:prod"
+    (예; 'ghcr.io/cstpeace0191/todo-gemini-agent-workflow:prod'),
+   "asia-northeast3-docker.pkg.dev/$MY_GCP_PROJECT_ID/$MY_GCP_REP/todo-gemini-agent-workflow:prod"
+    (예 ; 'asia-northeast3-docker.pkg.dev/ssu-agent-vertex-12345/suntaechung-repo/todo-gemini-agent-workflow:prod' )
+   제공된 'compose-prod-GitHub.yml' 및 'compose-prod-GCPRegistry.yml' 을 수정하여 이를 HW1 폴더에 ''compose-prod-GitHub-학번.yml' 및 'compose-prod-GCPRegistry-학번.yml' 파일 형태로 업로드     제출
+ 2)(6).  상기 2개의 들 각각을 docker compose 로 수행하여, 'http://localhost' 에서 해당 응용을 
+   수행하고, 일정을 3개이상 기입한 후에 해당 웹 화면을 스크린샷해서 스크릿샷 이미지를  HW1 폴더에  'hw1-학번.jpg' 로  제출
+
+2(20).
+ 1)(10). 'GKE-deployment-GCP.yaml' , 'GKE-deployment-GitHub.yaml' 및  'GKE-service-lb.yaml'  을 자신의 GitHub repository 및   GCP  Artifact Registry,  GKE cluster 에 맞게 수정한후에 이를 
+         각각,  HW2 폴더에   'GKE-deployment-GCP-학번.yaml' , 'GKE-deployment-GitHub-학번.yaml',  ''GKE-service-lb-학번.yaml' 로 제출 
+ 2)(10). 상기 'GKE-deployment-GCP-학번.yaml' 및  'GKE-service-lb.yaml' 을 각자의 GKE  클러스터에 적용하여 나온 <EXTERNAL-IP>  를 'EXTERNAL-IP: xxx.xxx.xxx.xxx'  형태로  과제2 의    
+      'answers.md' 에 작성하고,  3개 이상의 업무 메모를  입력하여 표출되는 이미지를 HW2 폴더에 'hw2-학번.jpg'  파일로 제출 (이미지에는 EXTERNAL-IP 부분을 IP 주소를 가리지 않는 
+      빨간 박스로 표시함) 
+
+3(20). 'Your Chosen Directory' 의 'charts' 서브 폴더의 2개의 차트를 모두 자신의 GCP Artifact Registry, GitHub Repository, GKE 클러스터에 맞게 수정하여, HW3/charts  에 업로드하고,
+         수정된 'getting-started-todo-gemini-agent-workflow.github_kind' 를 helm 을 통해 자신의 GKE 클러스터에  적용하여 나온 <EXTERNAL-IP>  를 'EXTERNAL-IP: xxx.xxx.xxx.xxx'  형태로  과제3 의    
+      'answers.md' 에 작성하고,  3개 이상의 업무 메모를  입력하여 표출되는 이미지를 HW3 폴더에 'hw3-학번.jpg'  파일로 제출 (이미지에는 EXTERNAL-IP 부분을 IP 주소를 가리지 않는 
+      빨간 박스로 표시함) 
+
+4(20).  '9주 강의노트 실습 4-1. Lab 4 — GKE 클러스터 · Actions → Artifact Registry 준비'의 실습 4-1 을 참조하여 'ci-build-promote-publish.yml'
+          을 각각의  원격 GitHub Repository, 'https://github.com/$MY-GIT-ID/$MY_WORK.githttp'  main 브랜치 의 '.github/workflows' 에 push 한 후에, GitHub Action 결과를 확인하는 
+          GitHub  repository  Actions 부분 웹 화면을 스크린샷해서 스크릿샷 이미지를  HW4 폴더에  'hw4-학번.jpg' 로  제출하고,  이를 달성하기 위해 로칼 터미널에서
+          수행되는 Bash  명령어 및 GitHub CLI gh 명령어들을 수행적으로, answers.md 에 저장
+
+5(20).  argocd 를 자신의 GKE 에 설치하고, 
+         클론한, 'https://github.com/cstpeace0191/todo-lab-config_helm.git' 을 참조하여 자신의 GCP Artifact Registry 및 GuitHub Registry 환경에 맞게 수정하여, 자신의 Config Registry
+        (public 이어야 함),       'https://github.com/$MY_GIT_ID/todo-lab-config_helm.git' 에 push 한 후에,  argocd 를 통해  자신의 Config Registry 로부터 지시 (.yml 파일 등)를 다은로드 받아
+        수행했을 때, argo status  출력 및  응용 'getting-started-todo-app-gemini-agent' 의 External-IP 를 이를 ansers.md 에 작성하고, 'http://<EXTERNAL-IP>'로 출력되는 웹 UI 스크린 화면의
+        스냅샷이미지를 HW4 폴더에 'hw4-학번.jpg'  파일로 제출 (이미지에는 EXTERNAL-IP 부분을 IP 주소를 가리지 않는 빨간 박스로 표시함) 
+ 
+        
+
+
+
